@@ -1,3 +1,4 @@
+
 import re
 import shutil
 
@@ -20,9 +21,14 @@ BASE_DIR = Path(__file__).parent
 df_dakar = pd.read_csv(BASE_DIR / "dakar_auto_final_cleaned.csv")
 df_gaaraas = pd.read_csv(BASE_DIR / "gaaraas_cleaned.csv")
 
-# Load raw datasets
+# Load raw datasets from Colab
 df_dakar_raw = pd.read_csv(BASE_DIR / "dakar_auto_raw.csv")
 df_gaaraas_raw = pd.read_csv(BASE_DIR / "gaaraas-2026-12-10.csv")
+
+# Load raw data collected with Web Scraper
+df_dakar_webscraper = pd.read_csv(
+    BASE_DIR / "dakar-auto-com-2026-12-09 (1).csv"
+)
 
 # Connect to SQLite database
 conn = sqlite3.connect(BASE_DIR / "Dakar_Auto.db")
@@ -200,10 +206,18 @@ elif page == "Dakar-Auto":
     st.dataframe(df_dakar)
 
     st.subheader("Download raw data")
+
     st.download_button(
-        "Download Dakar-Auto raw data",
+        "Download Dakar-Auto raw data (Colab)",
         df_dakar_raw.to_csv(index=False),
         file_name="dakar_auto_raw.csv",
+        mime="text/csv"
+    )
+
+    st.download_button(
+        "Download Dakar-Auto raw data (Web Scraper)",
+        df_dakar_webscraper.to_csv(index=False),
+        file_name="dakar_auto_webscraper_raw.csv",
         mime="text/csv"
     )
 
