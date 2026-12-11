@@ -25,9 +25,13 @@ df_gaaraas = pd.read_csv(BASE_DIR / "gaaraas_cleaned.csv")
 df_dakar_raw = pd.read_csv(BASE_DIR / "dakar_auto_raw.csv")
 df_gaaraas_raw = pd.read_csv(BASE_DIR / "gaaraas-2026-12-10.csv")
 
-# Load raw data collected with Web Scraper
+# Load raw datasets collected with Web Scraper
 df_dakar_webscraper = pd.read_csv(
     BASE_DIR / "dakar-auto-com-2026-12-09 (1).csv"
+)
+
+df_gaaraas_webscraper = pd.read_csv(
+    BASE_DIR / "gaaraas-2026-12-10 (1).csv"
 )
 
 # Connect to SQLite database
@@ -229,10 +233,18 @@ elif page == "Gaaraas":
     st.dataframe(df_gaaraas)
 
     st.subheader("Download raw data")
+
     st.download_button(
-        "Download Gaaraas raw data",
+        "Download Gaaraas raw data (Colab)",
         df_gaaraas_raw.to_csv(index=False),
         file_name="gaaraas_raw.csv",
+        mime="text/csv"
+    )
+
+    st.download_button(
+        "Download Gaaraas raw data (Web Scraper)",
+        df_gaaraas_webscraper.to_csv(index=False),
+        file_name="gaaraas_webscraper_raw.csv",
         mime="text/csv"
     )
 
